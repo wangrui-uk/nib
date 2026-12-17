@@ -15,6 +15,8 @@ struct SurfaceGate {
     private(set) var needsMove = false
     private var caretBaseline: String?
     private var mouseBaseline: CGPoint?
+    /// The dictionary card (hold left ⇧) is up: the live popup and the ✨ chip wait.
+    var lookup = false
 
     /// How long after Nib's own selection or write everything stays quiet.
     static let quiet: TimeInterval = 1.0
@@ -45,6 +47,7 @@ struct SurfaceGate {
 
     /// May the ✨ chip show for this selection (pid:location:length, nil = no selection)?
     mutating func chipAllowed(selection key: String?, at now: Date) -> Bool {
+        if lookup && !quietOrModal(now) { return false }
         if quietOrModal(now) {
             // Whatever is selected now is Nib's doing (select-all, a restored range…): remember it.
             if key != nil { selectionBaseline = key }
@@ -58,8 +61,12 @@ struct SurfaceGate {
         return true
     }
 
+    /// May the dictionary card open? Not over a correction, suggestion or rewrite.
+    func lookupAllowed() -> Bool { modal == nil }
+
     /// May the live popup open (caret = pid:location of an empty selection, mouse = pointer)?
     mutating func livePopupAllowed(caret: String?, mouse: CGPoint, at now: Date) -> Bool {
+        if lookup && !quietOrModal(now) { return false }
         if quietOrModal(now) {
             caretBaseline = caret
             mouseBaseline = mouse
@@ -99,6 +106,7 @@ final class Surfaces {
     func begin(_ m: SurfaceGate.Modal) {
         modalSince = Date()
         gate.begin(m, at: Date())
+        DictionaryLookup.shared.hide()
         SelectionChip.shared.hide()
         LiveChecker.shared.clear()
     }

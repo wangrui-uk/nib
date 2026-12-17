@@ -18,6 +18,7 @@ Nib is free and open source (MIT). There's no Nib account and no Nib server: you
 - **Live checking.** Mistakes are marked as you type with a light highlight box (or a wavy or straight underline, your choice): red for spelling, orange for grammar, grey for wording. Hover over one, or put the cursor in it, for a popup with the fix and the reason. Then **Apply ⇥**, **Apply All ⇧⇥** or **Ignore esc**.
 - **Correct a field: ⌥⌥** (double-tap Option). Fixes the selection, or the whole field if nothing is selected. Choose to apply straight away or see the changes first. **⌃⌥Z** undoes the correction.
 - **Rewrite a selection: ⇧⇧** or the ✨ button. Rewrites in 13 editable styles (professional, concise, friendly, formal, apology, polite decline…) or your own.
+- **Look up a word: hold left ⇧ for about 2 seconds** with the pointer over it. Its definition from the macOS Dictionary appears next to it, offline and without AI. **Meaning here ✨** in the card asks your AI for the word's meaning in that sentence, only when you click it.
 - **Pause: ⌘⌘.** While paused, nothing is read and nothing is sent.
 - **English, Chinese and Korean**, with each paragraph's language detected on your Mac and checked by that language's rules; other languages work too. All languages are checked by default; untick any you don't want in Settings → Languages to check.
 - **Your choice of AI:** Gemini (AI Studio or Vertex AI), Claude, OpenAI, DeepSeek, Qwen, or any OpenAI-compatible server, including local ones like Ollama or LM Studio.
@@ -42,16 +43,17 @@ Nib needs macOS 13 or later. It updates itself: Nib checks for new versions auto
 | **⌥⌥** (tap Option twice) | Correct the selection, or the whole field |
 | **⇧⇧** (tap Shift twice) | Rewrite the selection |
 | **⌘⌘** (tap Command twice) | Pause or resume Nib |
+| **Hold left ⇧** for about 2 seconds over a word | Look the word up in the macOS Dictionary |
 | **⌃⌥Z** | Undo the last correction |
 | In a popup: **⇥** / **⇧⇥** / **esc** | Apply / Apply all / Ignore |
 | In a card: **↩** / **⌘R** / **esc** | Accept or replace / Try again / Dismiss |
 
-A double-tap counts only when the key is tapped on its own, so typing with ⌥, ⇧ or ⌘ never triggers it. You can switch ⌥⌥ and ⌘⌘ to regular shortcuts in Settings.
+A double-tap counts only when the key is tapped on its own, so typing with ⌥, ⇧ or ⌘ never triggers it. You can switch ⌥⌥ and ⌘⌘ to regular shortcuts in Settings. The dictionary look-up needs the left Shift held on its own (no typing, no mouse button) for about 2 seconds (0.3–3.0 s in Settings), and not within 2 seconds of typing; change the time or turn it off in Settings → Shortcuts.
 
 ## Privacy
 
 - Your text goes **only to the provider you choose, with your own key**. There's no Nib server, no account, no analytics and no tracking.
-- **Live checking sends paragraphs as you type** (about a second after you stop), one paragraph at a time, and only paragraphs it hasn't seen. ⌥⌥ sends the selection or the field; ⇧⇧ sends the selection.
+- **Live checking sends paragraphs as you type** (about a second after you stop), one paragraph at a time, and only paragraphs it hasn't seen. ⌥⌥ sends the selection or the field; ⇧⇧ sends the selection. The dictionary look-up (hold left ⇧) sends nothing; its **Meaning here ✨** button sends the word and its sentence, only when clicked.
 - Nib **never reads** password fields or terminals. You can turn live checking off for any app.
 - **Usage statistics stay on your Mac.** They hold the time, feature, provider, model and token counts, never text, and are never sent anywhere.
 - **Nib's log never contains your text.** It records only which app, which method, lengths, timings and errors. **Copy Diagnostics** reports numbers only.

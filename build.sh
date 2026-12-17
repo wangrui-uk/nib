@@ -3,8 +3,8 @@
 # the Accessibility grant across rebuilds (ad-hoc signatures change every build).
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSION=${VERSION:-2.3.0}
-BUILD_NUMBER=${BUILD_NUMBER:-30}
+VERSION=${VERSION:-2.4.0}
+BUILD_NUMBER=${BUILD_NUMBER:-31}
 
 swift build -c release
 BIN="$(swift build -c release --show-bin-path)/GrammarAI"

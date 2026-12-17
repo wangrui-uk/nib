@@ -519,6 +519,9 @@ final class LiveChecker {
         syncKeys()
     }
 
+    /// The dictionary card is opening: one card at a time.
+    func hidePopupForLookup() { if popup.isVisible { hidePopup() } }
+
     private func hidePopup() {
         popup.hide()
         hideAt = nil
@@ -847,7 +850,7 @@ final class UnderlineView: NSView {
     override var isFlipped: Bool { false }
 
     static func color(_ kind: String) -> NSColor {
-        kind == "spelling" ? .systemRed : kind == "grammar" ? .systemOrange : .systemGray
+        kind == "spelling" ? .systemRed : kind == "grammar" ? .systemOrange : kind == "lookup" ? .controlAccentColor : .systemGray
     }
 
     /// Fill and border strength. Light text backgrounds take a lighter fill; dark ones a slightly stronger one, so
@@ -931,6 +934,14 @@ final class UnderlineOverlay {
                                              active: active != nil && LiveChecker.markKey(m) == active) }
         }
         if view!.items != items { view!.items = items }
+        if !p.isVisible { p.orderFrontRegardless() }
+    }
+
+    /// Plain rects (the dictionary's looked-up word), in Cocoa screen coordinates.
+    func showRects(_ rects: [NSRect], kind: String, in frame: NSRect) {
+        let p = panel ?? make()
+        if frame != lastFrame { p.setFrame(frame, display: false); lastFrame = frame }
+        view!.items = rects.map { UnderlineView.Item(rect: $0.offsetBy(dx: -frame.minX, dy: -frame.minY), kind: kind, active: true) }
         if !p.isVisible { p.orderFrontRegardless() }
     }
 

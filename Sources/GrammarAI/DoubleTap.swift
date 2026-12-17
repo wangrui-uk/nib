@@ -76,6 +76,9 @@ final class DoubleTapMonitor {
         detector.reset()
     }
 
+    /// Forgets taps so far (a Shift hold became a dictionary look-up: it's never half of a ⇧⇧).
+    func cancelPending() { detector.reset() }
+
     func input(for e: NSEvent) -> DoubleTapDetector.Input {
         guard e.type == .flagsChanged, keyCodes.contains(e.keyCode) else { return .other }
         let mods = e.modifierFlags.intersection([.shift, .control, .option, .command, .function])

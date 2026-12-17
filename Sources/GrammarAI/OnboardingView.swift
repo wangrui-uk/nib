@@ -83,6 +83,8 @@ struct OnboardingView: View {
                     .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color.secondary.opacity(0.3)))
                 Text("Works the same in Mail, Notes, Messages, Safari, Chrome, Slack and other apps. With nothing selected the whole field is corrected; select text to correct just that part. Press **\(settings.undoDisplay)** to undo.")
                     .font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
+                Text("More shortcuts: **⇧⇧** rewrites the selection · **⌘⌘** pauses Nib · hold **left ⇧** for about 2 seconds over any word to look it up in the Dictionary.")
+                    .font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
             }
 
             HStack {

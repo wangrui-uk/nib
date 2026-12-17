@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.0
+
+- **Dictionary look-up: hold left ⇧ for about 2 seconds over a word.** Hold the left Shift key on its own for about 2 seconds with the pointer over any word, in any app, and a card shows its definition from the macOS Dictionary: headword, pronunciation, part of speech and the first few senses, plus **Open in Dictionary**. It's offline and free (no AI call) and uses the dictionaries turned on in Dictionary.app; a word with no entry says "No dictionary entry". While you keep holding, moving to another word updates the card; after you let go it stays until you move away, press esc or click. Typing capitals, Shift-click, Shift-drag, Shift-scrolling, right Shift and ⇧⇧ never trigger it, nor does a hold that starts within 2 seconds of your last keystroke. It respects ⌘⌘ pause and the per-app off switch, and it never overlaps the live popup or the rewrite card.
+- **Meaning here ✨** (optional, in the dictionary card): on click only, sends the word and its sentence to your AI provider and shows a one-line meaning in context, with a translation when the word's language differs from your Mac's. Counted in Settings → Usage as "Dictionary meaning"; the log never contains the text.
+- Settings → Shortcuts: "Dictionary: hold left ⇧ over a word" (on by default) and the hold time (0.3–3.0 s, default 2.0 s).
+
 ## 2.3.0
 
 - **New look for live-check marks: a highlight box.** Mistakes are marked with a light, rounded box in the kind's colour (red spelling, orange grammar, grey wording) instead of a wavy underline, so they look clearly different from macOS's and Chrome's own spell-check lines. The text stays fully readable in light and dark mode; overlapping or touching boxes don't darken each other; a span that wraps gets one box per line; the mark whose popup is open is drawn slightly stronger. Prefer underlines? Settings → Appearance → Mark style: Highlight box (default), Wavy underline or Straight underline, with a live preview.

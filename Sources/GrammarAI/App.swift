@@ -103,11 +103,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             HotKey.shared.unregister(id: Self.undoID)
             DoubleTapMonitor.shared.stop()
             DoubleTapMonitor.shift.stop()
+            DictionaryLookup.shared.sync()
             hotKeyOK = true
             return
         }
         HotKey.shared.register(id: Self.undoID, keyCode: UInt32(kVK_ANSI_Z), modifiers: UInt32(controlKey | optionKey))
         applyRewriteTrigger()
+        DictionaryLookup.shared.sync()
         if s.usesDoubleOption {
             HotKey.shared.unregister(id: Self.correctID)
             DoubleTapMonitor.shared.start()
@@ -833,6 +835,7 @@ enum Main {
         if args.contains("--live-selftest") { LiveSelfTest.run() }
         if let i = args.firstIndex(of: "--render-ui"), i + 1 < args.count { UIRender.run(dir: args[i + 1]) }
         if let i = args.firstIndex(of: "--render-marks"), i + 1 < args.count { MarkRender.run(dir: args[i + 1]) }
+        if let i = args.firstIndex(of: "--render-dictionary"), i + 1 < args.count { DictRender.run(dir: args[i + 1]) }
         if args.contains("--ax-webtest") { AXWebTest.run(contentEditable: args.contains("--ce")) }
         let app = NSApplication.shared
         let delegate = AppDelegate()
@@ -1298,6 +1301,7 @@ enum DiffSelfTest {
             let ok = expect ? fired == 1 : fired == 0
             print("double-tap \(ok ? "OK" : "FAIL"): \(name) (fired \(fired)×)")
         }
+        DictionarySelfTest.run()
         let cases: [(String, String)] = [
             ("i has went to the store", "I went to the store"),
             ("buyed three apple, they was delicious.", "bought three apples; they were delicious."),

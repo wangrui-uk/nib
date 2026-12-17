@@ -95,6 +95,11 @@ final class Settings: ObservableObject {
     /// Apps that have already had that hint.
     @Published var hintedApps: [String] { didSet { guard persist else { return }; defaults.set(hintedApps, forKey: "hintedApps") } }
     /// Show "Today: N calls · X tokens" in the menu.
+    /// Hold left ⇧ over a word: its dictionary entry.
+    @Published var dictionaryLookup: Bool { didSet { guard persist else { return }; defaults.set(dictionaryLookup, forKey: "dictionaryLookup") } }
+    /// How long left ⇧ must be held, in seconds (0.3–3.0).
+    @Published var dictionaryHold: Double { didSet { guard persist else { return }; defaults.set(dictionaryHold, forKey: "dictionaryHoldSeconds") } }
+    static let defaultDictionaryHold = 2.0
     @Published var showUsageInMenu: Bool { didSet { guard persist else { return }; defaults.set(showUsageInMenu, forKey: "showUsageInMenu") } }
     /// Bundle ids where live checking is off.
     @Published var liveDisabledApps: [String] { didSet { guard persist else { return }; defaults.set(liveDisabledApps, forKey: "liveDisabledApps") } }
@@ -152,6 +157,8 @@ final class Settings: ObservableObject {
         privacyConsent = defaults.bool(forKey: "privacyConsent")
         showUsageInMenu = defaults.bool(forKey: "showUsageInMenu")
         markStyle = defaults.string(forKey: "markStyle") ?? "box"
+        dictionaryLookup = defaults.object(forKey: "dictionaryLookup") as? Bool ?? true
+        dictionaryHold = min(3.0, max(0.3, defaults.object(forKey: "dictionaryHoldSeconds") as? Double ?? Settings.defaultDictionaryHold))
         showUnavailableHints = defaults.object(forKey: "showUnavailableHints") as? Bool ?? true
         hintedApps = defaults.stringArray(forKey: "hintedApps") ?? []
         // Default: every language (opt-out).

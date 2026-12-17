@@ -4,12 +4,13 @@ import AppKit
 /// Stored in ~/Library/Application Support/Nib/usage.json: the last 1,000 calls and 90 days of daily totals.
 /// Nothing is sent anywhere.
 enum UsageFeature: String, Codable, CaseIterable {
-    case live, correct, rewrite, test, other
+    case live, correct, rewrite, dictionary, test, other
     var label: String {
         switch self {
         case .live: return "Live checking"
         case .correct: return "Correct (⌥⌥)"
         case .rewrite: return "Rewrite"
+        case .dictionary: return "Dictionary meaning"
         case .test: return "Test connection"
         case .other: return "Other"
         }

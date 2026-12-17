@@ -171,6 +171,20 @@ struct SettingsView: View {
                     Text("Tap ⌘ Command twice quickly, with nothing else pressed. ⌘C, ⌘Tab, ⌘-click or holding ⌘ don't trigger it. Correct is ⌥⌥ and Rewrite is ⇧⇧.")
                         .font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
+                Toggle("Dictionary: hold left ⇧ over a word", isOn: $settings.dictionaryLookup)
+                    .onChange(of: settings.dictionaryLookup) { _ in DictionaryLookup.shared.sync() }
+                if settings.dictionaryLookup {
+                    LabeledContent("Hold for") {
+                        HStack {
+                            Slider(value: $settings.dictionaryHold, in: 0.3...3.0, step: 0.1)
+                                .frame(width: 160)
+                                .onChange(of: settings.dictionaryHold) { _ in DictionaryLookup.shared.sync() }
+                            Text(String(format: "%.1f s", settings.dictionaryHold)).monospacedDigit().foregroundColor(.secondary).frame(width: 56, alignment: .trailing)
+                        }
+                    }
+                    Text("Hold the left Shift key on its own for about 2 seconds (set above) with the pointer over a word: its definition from the macOS Dictionary appears next to it (offline, no AI; uses the dictionaries turned on in Dictionary.app). Typing capitals, Shift-click and ⇧⇧ don't trigger it, and a hold within 2 seconds of your last keystroke is ignored. “Meaning here ✨” in the card asks your AI provider, only when you click it.")
+                        .font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
+                }
                 LabeledContent("Undo last correction") {
                     Text(settings.undoDisplay)
                         .font(.system(.body, design: .rounded).weight(.medium))
