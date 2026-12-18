@@ -7,6 +7,15 @@
     <language>en</language>
     <!-- items -->
     <item>
+      <title>Nib 2.4.0</title>
+      <pubDate>Fri, 18 Dec 2026 15:47:09 GMT</pubDate>
+      <sparkle:version>31</sparkle:version>
+      <sparkle:shortVersionString>2.4.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<ul><li><b>Dictionary look-up: hold left ⇧ for about 2 seconds over a word.</b> Hold the left Shift key on its own for about 2 seconds with the pointer over any word, in any app, and a card shows its definition from the macOS Dictionary: headword, pronunciation, part of speech and the first few senses, plus <b>Open in Dictionary</b>. It&#x27;s offline and free (no AI call) and uses the dictionaries turned on in Dictionary.app; a word with no entry says &quot;No dictionary entry&quot;. While you keep holding, moving to another word updates the card; after you let go it stays until you move away, press esc or click. Typing capitals, Shift-click, Shift-drag, Shift-scrolling, right Shift and ⇧⇧ never trigger it, nor does a hold that starts within 2 seconds of your last keystroke. It respects ⌘⌘ pause and the per-app off switch, and it never overlaps the live popup or the rewrite card.</li><li><b>Meaning here ✨</b> (optional, in the dictionary card): on click only, sends the word and its sentence to your AI provider and shows a one-line meaning in context, with a translation when the word&#x27;s language differs from your Mac&#x27;s. Counted in Settings → Usage as &quot;Dictionary meaning&quot;; the log never contains the text.</li><li>Settings → Shortcuts: &quot;Dictionary: hold left ⇧ over a word&quot; (on by default) and the hold time (0.3–3.0 s, default 2.0 s).</li></ul>]]></description>
+      <enclosure url="https://github.com/wangrui-uk/nib/releases/download/v2.4.0/Nib-2.4.0.dmg" sparkle:edSignature="eY+fWId4Y8LsXf4RBT78AHzrt323pCqd5wTZsZ00cLVPyPs7cSRCQahvhEcH372NcGhiXK9d5SyVRZ7Ozs/jCg==" length="3138378" type="application/octet-stream"/>
+    </item>
+    <item>
       <title>Nib 2.3.0</title>
       <pubDate>Sun, 29 Nov 2026 01:59:02 GMT</pubDate>
       <sparkle:version>30</sparkle:version>
